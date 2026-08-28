@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <title>Banka Bakiye Dağılımı</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #111827;
+      /* Daha temiz ve göz yormayan karanlık tema */
+      color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 24px;
+      /* Dış çerçeve rahatlatıldı */
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      /* Kartlar arası boşluk (margin) artırıldı */
+      width: 100%;
+      max-width: 520px;
+      /* Okunabilirlik için ideal genişlik */
+      margin: 0 auto;
+    }
+
+    .chart-card {
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 16px;
+      padding: 24px;
+      /* Kutu içi margin/padding artırıldı */
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .chart-card:hover {
+      border-color: #4b5563;
+    }
+
+    .chart-card h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f97316;
+      /* Göze hoş gelen yumuşak turuncu/kırmızı */
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      height: 200px;
+      /* Grafikler küçültüldü ve ideal boyuta sabitlendi */
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="chart-card">
+      <h2>UPB Bakiye Dağılımı (Pasta Grafik)</h2>
+      <div class="chart-wrapper">
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h2>UPB Bakiye Dağılımı (Çubuk Grafik)</h2>
+      <div class="chart-wrapper">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ABAP Tarafından doldurulacak dinamik alanlar
+    var labels = [__LABELS__];
+    var dataValues = [__DATA__];
+
+    // Daha modern ve kontrastlı renk paleti
+    var colors = [
+      '#f97316', '#3b82f6', '#10b981', '#8b5cf6',
+      '#ec4899', '#06b6d4', '#f59e0b', '#6366f1',
+      '#14b8a6', '#f43f5e', '#84cc16', '#a855f7'
+    ];
+    var bgColors = colors.slice(0, labels.length);
+
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: dataValues,
+          backgroundColor: bgColors,
+          borderColor: '#1f2937',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        legend: {
+          position: 'bottom',
+          labels: {
+            fontColor: '#9ca3af',
+            fontSize: 11,
+            boxWidth: 12,
+            padding: 15
+          }
+        },
+        tooltips: {
+          backgroundColor: '#111827',
+          titleFontSize: 12,
+          bodyFontSize: 12,
+          cornerRadius: 8,
+          xPadding: 10,
+          yPadding: 10
+        }
+      }
+    });
+
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'UPB Bakiye',
+          data: dataValues,
+          backgroundColor: bgColors,
+          borderRadius: 6,
+          maxBarThickness: 32
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        legend: { display: false },
+        scales: {
+          yAxes: [{
+            ticks: {
+              beginAtZero: true,
+              fontColor: '#9ca3af',
+              fontSize: 10,
+              padding: 8
+            },
+            gridLines: {
+              color: '#374151',
+              zeroLineColor: '#4b5563',
+              drawBorder: false
+            }
+          }],
+          xAxes: [{
+            ticks: {
+              fontColor: '#9ca3af',
+              fontSize: 10,
+              padding: 8
+            },
+            gridLines: { display: false }
+          }]
+        },
+        tooltips: {
+          backgroundColor: '#111827',
+          titleFontSize: 12,
+          bodyFontSize: 12,
+          cornerRadius: 8,
+          xPadding: 10,
+          yPadding: 10
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>
